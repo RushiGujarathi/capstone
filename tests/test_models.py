@@ -175,3 +175,13 @@ class TestAccount(unittest.TestCase):
         """It should not Deserialize an account with a TypeError"""
         account = Account()
         self.assertRaises(DataValidationError, account.deserialize, [])
+
+    def test_repr_and_default_date_joined(self):
+        """It should return repr string and default date_joined"""
+        account = AccountFactory()
+        data = account.serialize()
+        del data["date_joined"]
+        new_account = Account()
+        new_account.deserialize(data)
+        self.assertIsNotNone(new_account.date_joined)
+        self.assertIn("<Account ", repr(new_account))
